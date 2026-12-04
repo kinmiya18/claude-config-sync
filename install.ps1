@@ -16,7 +16,7 @@ robocopy "$repoDir\skills" "$claudeDir\skills" /E /R:1 /W:1 /NFL /NDL | Out-Null
 
 # Custom subagents
 Write-Output "Copying agents..."
-robocopy "$repoDirgents" "$claudeDirgents" /E /R:1 /W:1 /NFL /NDL | Out-Null
+robocopy "$repoDir\agents" "$claudeDir\agents" /E /R:1 /W:1 /NFL /NDL | Out-Null
 
 # 2. Global CLAUDE.md
 if (Test-Path "$claudeDir\CLAUDE.md") {
