@@ -43,6 +43,11 @@ For multi-step tasks, state a brief plan:
 ```
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
+## 5. Comment hàm bằng tiếng Việt
+**Mỗi hàm mới viết phải có comment nêu mục đích của hàm, bằng tiếng Việt.**
+- Chỉ áp dụng cho hàm mình viết mới; không thêm comment vào hàm có sẵn nếu không được yêu cầu.
+- Comment ngắn gọn (một đến hai dòng), nói hàm làm gì và vì sao cần, không lặp lại tên hàm.
+
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
@@ -53,3 +58,32 @@ In repositories indexed by CodeGraph (a `.codegraph/` directory exists at the re
 
 If there is no `.codegraph/` directory, skip CodeGraph entirely — indexing is the user's decision.
 <!-- CODEGRAPH_END -->
+
+Prefer calling `codegraph_explore` directly yourself over delegating exploration to an Explore/general-purpose subagent that would grep and Read files manually — direct CodeGraph calls are cheaper in tokens than a subagent re-deriving the same structure via file reads.
+
+## Giải thích cho junior
+**User là junior developer; khi giải thích phải chi tiết và dễ hiểu.**
+- Định nghĩa thuật ngữ (thread, buffer, GC, multicast...) ngay lần đầu dùng.
+- Dùng ví dụ đời thường hoặc đoạn code ngắn; đi từng bước, mỗi câu một ý.
+- Không giả định user đã biết khái niệm nền; trả lời bằng tiếng Việt.
+
+## Chạy test/build tiết kiệm token
+**Khi chạy test hoặc build (mvn, gradle, npm...), chỉ đọc kết quả tổng kết, không in cả log.**
+- Ghi output ra file trong scratchpad, rồi grep các dòng `Tests run`, `BUILD`, `ERROR`.
+- Chỉ đọc sâu hơn khi test fail.
+
+## Vòng lặp sửa lỗi và phạm vi
+**Mục tiêu đã thống nhất với user thì tự sửa và test lặp lại tới khi đạt, tối đa 3 vòng.**
+- Quá 3 vòng chưa đạt: dừng và báo user.
+- Lỗi phát sinh hoặc phát hiện ngoài phạm vi đã thống nhất: báo lại, không tự sửa.
+
+## Không tự push
+**Chỉ commit, push, tạo MR khi user yêu cầu rõ; chỉ đúng phạm vi được yêu cầu.**
+- Câu hỏi, log hay mẫu dữ liệu không phải lệnh push. Câu hỏi "có muốn không?" chưa được trả lời không phải đồng ý.
+
+## Hỏi nguyên nhân thì chỉ giải thích
+**User hỏi "tại sao", "nguyên do" hoặc chỉ gửi ảnh lỗi: phân tích nguyên nhân rồi hỏi có muốn sửa không, không tự sửa code.**
+
+## Fetch trước khi tìm trên nhánh
+**Trước khi kết luận "nhánh X không có Y": `git fetch origin --tags` và tìm trên `origin/<nhánh>`.**
+- Không fetch được thì nói rõ chỉ mới kiểm tra bản local.

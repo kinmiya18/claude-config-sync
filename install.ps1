@@ -14,6 +14,10 @@ if (-not (Test-Path $claudeDir)) {
 Write-Output "Copying skills..."
 robocopy "$repoDir\skills" "$claudeDir\skills" /E /R:1 /W:1 /NFL /NDL | Out-Null
 
+# Custom subagents
+Write-Output "Copying agents..."
+robocopy "$repoDiragents" "$claudeDiragents" /E /R:1 /W:1 /NFL /NDL | Out-Null
+
 # 2. Global CLAUDE.md
 if (Test-Path "$claudeDir\CLAUDE.md") {
     Write-Warning "$claudeDir\CLAUDE.md already exists - not overwriting. Diff manually: $repoDir\CLAUDE.md"

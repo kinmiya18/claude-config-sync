@@ -1,27 +1,47 @@
-# Project Review Standards
+# Tiêu chuẩn dự án
 
-## Scoring Rubric (1-10)
-- **10**: Perfect, no issues, follows project patterns, and includes appropriate tests.
-- **8-9**: Minor cleanup needed, such as naming or unused code, with no logic flaws.
-- **6-7**: Missing tests or contains minor logic, maintainability, or efficiency issues.
-- **4-5**: Critical issues such as bugs, security flaws, or missing core requirements.
-- **1-3**: Fundamental architecture issues, broken code, or major regressions.
+## Điều kiện kết luận
 
-## Critical Issues
-- **Missing Tests**: Existing tests were deleted without replacement, or complex behavior was added without unit/integration tests.
-- **Security**:
-  - Hardcoded credentials, API keys, or tokens.
-  - Improper base64 or PEM parsing, especially missing header/footer handling.
-  - Unsafe SSL/TLS configuration.
-- **Logic Bugs**: Null pointer risks, lazy-loading mistakes, race conditions, or incorrect concurrency handling.
-- **Breaking Changes**: API or contract changes that break backward compatibility without versioning or migration guidance.
+- **Request changes:** có ít nhất một finding Critical đã xác nhận, hoặc Important có ảnh hưởng thật.
+- **Approve with nits:** chỉ còn Nit.
+- **Approve:** không có finding đã xác nhận.
 
-## Minor Issues And Improvements
-- **Code Smell**: Unused imports, dead code, verbose logic, or commented-out code.
-- **Style**: Inconsistent naming or missing documentation for public APIs when the project expects it.
-- **Build**: SNAPSHOT dependencies left in release-ready branches.
+## Critical
 
-## Positive Points
-- Good refactoring or simplification.
-- Appropriate use of design patterns such as double-checked locking when justified.
-- Meaningful cleanup of technical debt.
+- **Thiếu test:** test cũ bị xóa mà không thay thế, hoặc hành vi phức tạp được thêm vào mà không có unit test hay integration test.
+- **Bảo mật:**
+  - Bí mật, API key, token hardcode.
+  - Phân tích base64 hoặc PEM sai, đặc biệt thiếu xử lý header và footer.
+  - Cấu hình SSL/TLS không an toàn.
+- **Lỗi logic:** rủi ro null pointer, lỗi lazy-loading, race condition, xử lý đồng thời sai.
+- **Breaking change:** thay đổi API hoặc contract làm hỏng tương thích ngược mà không có version hay hướng dẫn migration.
+
+## Important
+
+- Thiếu xử lý lỗi hoặc edge case với null, rỗng, giá trị biên.
+- Đường đi mới khác biệt chưa được test. Không đòi test trùng lặp.
+
+## Nit
+
+- Import không dùng, dead code, logic dài dòng, code bị comment.
+- Naming không nhất quán.
+- Thiếu tài liệu cho API public, chỉ khi dự án có yêu cầu.
+
+## Build
+
+- Dependency SNAPSHOT còn trong nhánh sẵn sàng release (kiểm tra `pom.xml`).
+
+## Quy tắc theo loại file
+
+Các quy tắc riêng theo loại file được thêm vào đây khi cần, ví dụ:
+
+- `pom.xml`: phiên bản dependency, SNAPSHOT.
+- `*.properties`: giá trị nhạy cảm không được hardcode.
+- `*.java`: xử lý null ở biên public API.
+
+## Điểm tích cực
+
+- Refactor gọn hơn, giảm độ phức tạp thật sự.
+- Dùng pattern phù hợp, ví dụ double-checked locking khi có lý do rõ ràng.
+- Dọn dẹp kỹ thuật nợ có ý nghĩa.
+- Test bao phủ đúng hành vi quan trọng.
