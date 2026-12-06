@@ -1,6 +1,6 @@
 ---
 name: dev-lifecycle-agy-test-ecc
-description: Variant of dev-lifecycle-agy that adds a dedicated tester. Claude is the brain; the Antigravity CLI `agy` is the hands for implementation AND for test design and test verification, each in its own fresh agy conversation so contexts never mix. Use when the user wants a task with agy plus test-first design and independent verification, in two test-design stages (case table after brainstorming, test code after planning) plus the ecc agents pr-test-analyzer and silent-failure-hunter, e.g. "Start task with agy-test-ecc: <task>" or "Bat dau task agy-test-ecc: <task>".
+description: Variant of dev-lifecycle-agy that adds a dedicated tester. Claude is the brain; the Antigravity CLI `agy` is the hands for implementation AND for test design and test verification, each in its own fresh agy conversation so contexts never mix. Use when the user wants a task with agy plus test-first design and independent verification, in two test-design stages (case table after brainstorming, test code after planning) plus the ecc agents pr-test-analyzer, silent-failure-hunter and security-reviewer, e.g. "Start task with agy-test-ecc: <task>" or "Bat dau task agy-test-ecc: <task>".
 ---
 
 # Development Lifecycle — agy implements, a separate agy tester designs tests first and verifies after
@@ -96,6 +96,7 @@ Checkpoint: "agy finished all tasks and the acceptance tests pass locally (final
 1. Claude first runs the **whole project test suite** itself and reads only the summary (write output to a file, grep `Tests run`, `BUILD`, `ERROR`, `FAIL`). CLAUDE.md rules win: anything it forbids is skipped and reported as not verified, with the exact command.
 1b. **Full-flow check (required when the change crosses components):** also run the real built artifacts chained together (test DB, third-party services mocked by a server, entry point called from outside with real-format requests, captured production payloads when available). Mocking the next component does not count. Reproduce the bug on the old build first (red), then verify on the fixed build (green). Report separately what ran for real, what is unit-only, and what was not verified. Never run against production.
 1c. **Silent failure hunt:** launch the `ecc:silent-failure-hunter` agent on `git diff <BASE>..HEAD`. Save its findings to `<ledger-dir>/silent-failures.md`. Findings outside the task's scope are reported to the user, not fixed. Agent unavailable → say so.
+1d. **Security review:** launch the `ecc:security-reviewer` agent on `git diff <BASE>..HEAD`. Save its findings to `<ledger-dir>/security-review.md`. Critical and high findings inside the task's scope count as bugs: send them back to the implementer through the same fix loop as other bugs and re-verify. Findings outside the task's scope are reported to the user, not fixed. Agent unavailable → say so, do not skip silently.
 2. Run a **new** agy conversation (not `tester-design`, not any implementer), from the worktree, background:
 
    ```bash
